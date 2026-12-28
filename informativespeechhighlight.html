@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informative Speech: Highlight & Notice</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1f2937; max-width: 780px; margin: 20px auto; padding: 0 16px; background: #f9fafb; }
+  .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); margin-bottom: 20px; }
+  h1 { font-size: 1.5rem; margin-top: 0; color: #111827; }
+  .instructions { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px 16px; border-radius: 4px; margin-bottom: 18px; font-size: 0.95rem; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tool-btn { border: 2px solid transparent; padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.15s; }
+  .tool-btn.active { border-color: #111827; box-shadow: 0 0 0 2px rgba(17,24,39,0.15); }
+  .btn-yellow { background: #fef08a; color: #713f12; }
+  .btn-green  { background: #bbf7d0; color: #14532d; }
+  .btn-blue   { background: #bfdbfe; color: #1e3a8a; }
+  .btn-pink   { background: #fbcfe8; color: #831843; }
+  .speech-box { background: #fdfdfd; border: 1px solid #d1d5db; border-radius: 8px; padding: 18px; font-size: 1.02rem; }
+  .seg { cursor: pointer; padding: 2px 4px; border-radius: 4px; transition: background 0.15s; display: inline; }
+  .seg:hover { background: #f3f4f6; outline: 1px dashed #9ca3af; }
+  .hl-yellow { background: #fef08a !important; }
+  .hl-green  { background: #bbf7d0 !important; }
+  .hl-blue   { background: #bfdbfe !important; }
+  .hl-pink   { background: #fbcfe8 !important; }
+  textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; font-size: 0.95rem; margin-top: 6px; }
+  .submit-btn { background: #2563eb; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 14px; }
+  .submit-btn:hover { background: #1d4ed8; }
+  #feedback { margin-top: 14px; font-weight: 600; }
+  .error { color: #b91c1c; }
+  .code-box { display: none; background: #ecfdf5; border: 2px solid #10b981; border-radius: 8px; padding: 18px; margin-top: 18px; text-align: center; }
+  .code-value { font-family: monospace; font-size: 1.4rem; font-weight: 700; letter-spacing: 2px; color: #065f46; background: #ffffff; padding: 8px 16px; border-radius: 6px; border: 1px dashed #10b981; display: inline-block; margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Informative Speech: Highlight & Notice</h1>
+  <div class="instructions">
+    <strong>Directions:</strong> Select a color button below, then click each sentence in the sample paragraph to label its job. Once you highlight all 4 parts and answer the short reflection question, click <strong>Check My Work</strong> to unlock your Canvas completion code.
+  </div>
+
+  <div class="toolbar">
+    <button class="tool-btn btn-yellow active" onclick="selectColor('yellow', this)">Yellow: State & Demonstrate</button>
+    <button class="tool-btn btn-green" onclick="selectColor('green', this)">Green: Why It Matters</button>
+    <button class="tool-btn btn-blue" onclick="selectColor('blue', this)">Blue: Frustration / Pro-Tip</button>
+    <button class="tool-btn btn-pink" onclick="selectColor('pink', this)">Pink: Transition</button>
+  </div>
+
+  <div class="speech-box">
+    <span class="seg" id="s1" data-answer="pink" onclick="applyColor(this)">Now that you have tucked the corners to isolate the elastic, let’s move on to the second step: laying the sheet flat.</span>
+    <span class="seg" id="s2" data-answer="yellow" onclick="applyColor(this)">Next, lay the sheet down on a flat surface—like a bed or a table—with the nested elastic corner pointing up at the top left, creating an 'L' shape with the ruffled edges.</span>
+    <span class="seg" id="s3" data-answer="green" onclick="applyColor(this)">Trying to fold a fitted sheet in mid-air is a losing battle against gravity; putting it on a flat surface lets you see the straight lines hidden inside the elastic and smooth out trapped air.</span>
+    <span class="seg" id="s4" data-answer="blue" onclick="applyColor(this)">A common beginner mistake here is tugging so hard that the corners pop out—instead, just gently pat the flat middle section with your palms and let the ruffled 'L' shape stay loose on the inside.</span>
+  </div>
+
+  <div style="margin-top: 18px;">
+    <label for="reflection"><strong>Quick Reflection:</strong> Which single sentence above did the best job of sounding like a real person talking to a camera (not reading a textbook), and why?</label>
+    <textarea id="reflection" rows="3" placeholder="Write 1–2 brief sentences..."></textarea>
+  </div>
+
+  <button class="submit-btn" onclick="checkActivity()">Check My Work & Get Code</button>
+  <div id="feedback"></div>
+
+  <div id="codeBox" class="code-box">
+    <div style="color:#065f46; font-weight:600;">Great job! Copy and paste this code into your 1-question Canvas quiz:</div>
+    <div class="code-value" id="completionCode">FS-84K9-M2X7</div>
+  </div>
+</div>
+
+<script>
+  let currentColor = 'yellow';
+  const selections = {};
+
+  function selectColor(color, btn) {
+    currentColor = color;
+    document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function applyColor(el) {
+    el.classList.remove('hl-yellow', 'hl-green', 'hl-blue', 'hl-pink');
+    el.classList.add('hl-' + currentColor);
+    selections[el.id] = currentColor;
+  }
+
+  function checkActivity() {
+    const feedback = document.getElementById('feedback');
+    const reflection = document.getElementById('reflection').value.trim();
+    const segs = document.querySelectorAll('.seg');
+    let allMarked = true;
+    let correctCount = 0;
+
+    segs.forEach(s => {
+      if (!selections[s.id]) {
+        allMarked = false;
+      } else if (selections[s.id] === s.dataset.answer) {
+        correctCount++;
+      }
+    });
+
+    if (!allMarked) {
+      feedback.className = 'error';
+      feedback.textContent = 'Please click and highlight all 4 sentences before checking your work.';
+      return;
+    }
+
+    if (correctCount < segs.length) {
+      feedback.className = 'error';
+      feedback.textContent = `You have ${correctCount} out of ${segs.length} matched correctly. Take another look at the color labels and try again!`;
+      return;
+    }
+
+    if (reflection.length < 15) {
+      feedback.className = 'error';
+      feedback.textContent = 'Nice highlighting! Please write at least a brief sentence in the reflection box to unlock your code.';
+      return;
+    }
+
+    feedback.className = '';
+    feedback.style.color = '#065f46';
+    feedback.textContent = 'All 4 parts matched accurately!';
+    document.getElementById('codeBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>
