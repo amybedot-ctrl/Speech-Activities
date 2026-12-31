@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name That Appeal: Logos, Ethos, or Pathos?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font:1.0625rem/1.6 Arial,Helvetica,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px}
+h2{font-size:1.25rem;line-height:1.35;margin:0 0 12px}
+h1:focus,h2:focus{outline:none}
+.thesis{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid #767676}
+.progress{margin:0 0 4px;color:#4a4a4a}
+blockquote{margin:0 0 20px;padding:14px 18px;border-left:6px solid #1F4E79;background:#F3F7FB;font-size:1.2rem;line-height:1.5}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+button{font:inherit;font-weight:bold;min-height:48px;padding:10px 18px;border:2px solid #1F4E79;border-radius:6px;background:#fff;color:#1F4E79;cursor:pointer}
+button:hover{background:#E3EDF6}
+button:focus-visible,summary:focus-visible{outline:3px solid #222;outline-offset:3px}
+button.go{background:#1F4E79;color:#fff}
+button.go:hover{background:#163A5A}
+button.right{background:#1E5C3A;border-color:#1E5C3A;color:#fff}
+button.wrong{background:#FDF5F2;border-color:#8A2B0E;color:#8A2B0E}
+button[aria-disabled=true]{cursor:default}
+.fb p{margin:0 0 16px;padding:12px 16px;border:2px solid}
+.fb .yes{border-color:#1E5C3A;background:#F2F8F4}
+.fb .no{border-color:#8A2B0E;background:#FDF5F2}
+details{margin-top:24px;border-top:1px solid #767676;padding-top:12px}
+summary{cursor:pointer;font-weight:bold;padding:6px 0}
+.code{display:inline-block;margin:0 12px 12px 0;padding:10px 18px;border:2px dashed #222;font:bold 1.4rem/1.4 "Courier New",monospace}
+@media(max-width:480px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Name That Appeal</h1>
+<div id="app"></div>
+<details id="help" hidden>
+<summary>Need a reminder?</summary>
+<ul>
+<li><strong>Logos</strong> answers "Does this make sense?" with reasons and evidence.</li>
+<li><strong>Ethos</strong> answers "Why should I trust you?" with experience and qualifications.</li>
+<li><strong>Pathos</strong> answers "Why should I care?" with emotions and values.</li>
+</ul>
+</details>
+<noscript><p>This activity needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+</main>
+<script>
+/* INSTRUCTOR: change the completion code here. */
+const COMPLETION_CODE = "BALANCE-3";
+
+const NAMES = {logos:"Logos", ethos:"Ethos", pathos:"Pathos"};
+
+/* For each question: a = correct answer, yes = feedback when right,
+   and one hint for each wrong choice. */
+const SPOT = [
+ {a:"logos", q:"Ten minutes a day adds up to seventy minutes a week. That's more than an hour of movement, and you never had to set aside an hour.",
+  yes:"The speaker does the math with you, so the reason is easy to follow.",
+  ethos:"The speaker doesn't mention any experience or qualifications here. What are they using instead?",
+  pathos:"This doesn't try to stir up a feeling. Look at the numbers. What are they doing?"},
+ {a:"ethos", q:"I've walked for ten minutes after my shift every day since last March, so I can tell you exactly what gets in the way.",
+  yes:"Specific, personal experience shows the audience that this speaker knows the topic.",
+  logos:"There is a number here, but it isn't proving that walking works. What does it tell you about the speaker?",
+  pathos:"It's personal, but it isn't aimed at your emotions. What does it tell you about the speaker?"},
+ {a:"pathos", q:"Picture the end of a long day. Your shoulders are tight, and your phone won't stop buzzing. Now picture stepping outside, and it all goes quiet.",
+  yes:"The description helps the audience feel the stress, and then the relief.",
+  logos:"There are no facts or evidence here. How do you feel as you read it?",
+  ethos:"You don't learn anything about the speaker here. How do you feel as you read it?"},
+ {a:"ethos", q:"This advice comes from Dr. Elena Ruiz, a physical therapist who has treated patients for twenty years.",
+  yes:"Ethos also comes from your sources. Dr. Ruiz's job and experience give us a reason to trust her advice.",
+  logos:"A source can bring evidence, but this sentence doesn't share any yet. What does it tell you about Dr. Ruiz?",
+  pathos:"This doesn't aim for a feeling. What does it tell you about Dr. Ruiz?"},
+ {a:"pathos", q:"My daughter grabs my hand, and we walk to the corner and back. Those ten minutes are the best part of my day.",
+  yes:"This is a personal story, but its job is to share a feeling, not to prove the speaker is qualified.",
+  logos:"The ten minutes aren't used as evidence here. What is the speaker sharing with you?",
+  ethos:"Good thinking, because it's a personal story. But is it showing that the speaker is qualified, or doing something else?"},
+ {a:"logos", q:"Walking makes your heart beat faster. A faster heartbeat moves more blood through your body. That's one reason you can feel more awake when you get back.",
+  yes:"Logos isn't only numbers. This speaker uses cause and effect.",
+  ethos:"The speaker doesn't say how they know this. Look at how each sentence leads to the next.",
+  pathos:"Feeling awake is the result, but this isn't aimed at your emotions. Look at how each sentence leads to the next."}
+];
+/* Shown only when a student misses that appeal on the first try. */
+const EXTRA = {
+ logos:{a:"logos", q:"You have fifteen minutes between classes. A walk takes ten. You already have the time.",
+  yes:"The speaker lays out simple facts that lead to a conclusion.",
+  ethos:"You don't learn anything about the speaker. How are they making their case?",
+  pathos:"This stays away from feelings. How is the speaker making their case?"},
+ ethos:{a:"ethos", q:"I'm a certified personal trainer, and I've helped more than forty beginners start a walking routine.",
+  yes:"The speaker's training and experience give you a reason to trust them.",
+  logos:"Forty is a number, but what is it telling you about the speaker?",
+  pathos:"This isn't aimed at your emotions. What does it tell you about the speaker?"},
+ pathos:{a:"pathos", q:"You take care of your job, your classes, and your family. You deserve ten minutes that belong only to you.",
+  yes:"The speaker connects to something the audience values: time for themselves.",
+  logos:"This doesn't offer evidence. What does it make you feel?",
+  ethos:"This is about the audience, not the speaker. What does it make you feel?"}
+};
+const MISSING = [
+ {a:"pathos", q:"I've taken a ten-minute walk every day for a year, so I know it's doable. Ten minutes a day adds up to more than an hour of movement every week.",
+  yes:"We trust the speaker, and the math makes sense, but we don't have a reason to care yet. A quick story about how those walks feel would help.",
+  logos:"Logos is here. Look at the math in the second sentence.",
+  ethos:"Ethos is here. The speaker has done this for a year."},
+ {a:"logos", q:"You know that worn-out feeling at the end of a long day? I had it too, until I started walking for ten minutes after work. I've done it for a year, and you deserve that break.",
+  yes:"We can relate to the feeling, and the speaker has experience, but there's no evidence yet. A fact from a credible source would help.",
+  ethos:"Ethos is here. The speaker has done this for a year.",
+  pathos:"Pathos is here. Look at the worn-out feeling and \"you deserve that break.\""}
+];
+
+const app = document.getElementById("app"), help = document.getElementById("help");
+let queue, pos, missed, firstTry, total;
+
+function el(tag, text, cls){
+  const e = document.createElement(tag);
+  if(text) e.textContent = text;
+  if(cls) e.className = cls;
+  return e;
+}
+function show(...nodes){ app.replaceChildren(...nodes); }
+function heading(text){ const h = el("h2", text); h.tabIndex = -1; return h; }
+
+function start(focus){
+  queue = SPOT.map(q => ({...q, type:"spot"}));
+  pos = 0; missed = []; firstTry = 0; total = SPOT.length + MISSING.length;
+  help.hidden = true; help.open = false;
+  const h = heading("Can you tell logos, ethos, and pathos apart?");
+  const b = el("button", "Start", "go");
+  b.onclick = question;
+  const ul = el("ul");
+  ["First, name the appeal in each short quote.",
+   "Then, find the appeal that's missing from two main points.",
+   "At the end, copy your completion code."].forEach(t => ul.append(el("li", t)));
+  show(h, el("p","This takes about 5 minutes. There's no timer, and you can try each question as many times as you need."), ul,
+    el("p","Every quote supports the same thesis: \u201CI want to convince you to take a ten-minute walk every day.\u201D The speakers and details are made up for practice."), b);
+  if(focus) h.focus();
+}
+
+function question(){
+  const item = queue[pos];
+  help.hidden = false; help.open = false;
+  let tries = 0, done = false;
+  const h = heading(item.type === "missing" ? "Which appeal is missing from this main point?" : "Which appeal is this quote mostly using?");
+  const label = item.type === "missing" ? "Part 2: Find what's missing" : item.type === "extra" ? "Extra practice" : "Part 1: Name the appeal";
+  const progress = el("p", label + " \u2013 Question " + (queue.slice(0,pos).filter(x => x.type === item.type).length + 1) + " of " + queue.filter(x => x.type === item.type).length, "progress");
+  const quote = el("blockquote", "\u201C" + item.q.replace(/"([^"]*)"/g,"\u2018$1\u2019") + "\u201D");
+  const choices = el("div", "", "choices");
+  choices.setAttribute("role","group");
+  choices.setAttribute("aria-label","Choose an appeal");
+  const fb = el("div", "", "fb"); fb.setAttribute("role","status");
+  const nav = el("div");
+  Object.keys(NAMES).forEach(k => {
+    const b = el("button", NAMES[k]);
+    b.onclick = () => {
+      if(done || b.getAttribute("aria-disabled")) return;
+      tries++;
+      const p = el("p");
+      if(k === item.a){
+        done = true;
+        b.classList.add("right"); b.textContent = "\u2713 " + NAMES[k];
+        choices.querySelectorAll("button").forEach(x => x.setAttribute("aria-disabled","true"));
+        p.className = "yes";
+        p.append(el("strong", item.type === "missing" ? "Yes, " + NAMES[k].toLowerCase() + " is missing. " : "Yes, this is " + NAMES[k].toLowerCase() + ". "), item.yes);
+        if(item.type !== "extra" && tries === 1) firstTry++;
+        if(item.type === "spot" && tries > 1 && !missed.includes(item.a)) missed.push(item.a);
+        if(item.type === "spot" && pos === SPOT.length - 1){
+          missed.forEach(m => queue.push({...EXTRA[m], type:"extra"}));
+        }
+        if(item.type !== "missing" && pos === queue.length - 1){
+          MISSING.forEach(m => queue.push({...m, type:"missing"}));
+        }
+        const last = pos === queue.length - 1;
+        const n = el("button", last ? "See your results" : "Next question", "go");
+        n.onclick = () => { pos++; last ? finish() : question(); };
+        nav.replaceChildren(n);
+      } else {
+        b.classList.add("wrong"); b.textContent = "\u2717 " + NAMES[k];
+        b.setAttribute("aria-disabled","true");
+        p.className = "no";
+        p.append(el("strong","Not quite. "), item[k]);
+      }
+      fb.replaceChildren(p);
+    };
+    choices.append(b);
+  });
+  show(progress, h, quote, choices, fb, nav);
+  h.focus();
+}
+
+function finish(){
+  help.hidden = true;
+  const h = heading("You did it!");
+  const score = el("p", "You got " + firstTry + " of " + total + " right on the first try, and you worked through every question.");
+  const nodes = [h, score];
+  if(missed.length){
+    nodes.push(el("p", "Before you research, take another look at " + missed.map(m => NAMES[m].toLowerCase()).join(" and ").replace(/ and (?=.* and )/, ", ") + " on the course page."));
+  }
+  nodes.push(el("p", "As you plan your persuasive speech, check that all three appeals show up in every main point."));
+  nodes.push(el("h3", "Your completion code"));
+  const code = el("span", COMPLETION_CODE, "code");
+  const copy = el("button", "Copy code", "go");
+  const msg = el("p"); msg.setAttribute("role","status");
+  copy.onclick = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(COMPLETION_CODE); ok = true; }
+    catch(e){
+      const r = document.createRange(); r.selectNodeContents(code);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { ok = document.execCommand("copy"); } catch(e2){}
+    }
+    msg.textContent = ok ? "Code copied. Paste it into your Canvas assignment." : "Your browser blocked copying. Please type the code into your Canvas assignment.";
+  };
+  const again = el("button", "Start over");
+  again.onclick = () => start(true);
+  const row = el("div"); row.append(code, copy);
+  show(...nodes, row, msg, again);
+  h.focus();
+}
+start(false);
+</script>
+</body>
+</html>
