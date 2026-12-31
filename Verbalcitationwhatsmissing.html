@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's Missing? Verbal Citation Practice</title>
+<style>
+:root{--navy:#1f3a5f;--ink:#222;--pale:#eaf0f6;--line:#5a6b7d;--gold:#f2b441}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f7fa;color:var(--ink);font:1.0625rem/1.6 Verdana,"Segoe UI",Arial,sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:6px solid var(--gold);padding:1.25rem 1rem}
+header div,main{max-width:46rem;margin:0 auto}
+header p{margin:0}
+main{padding:1.5rem 1rem 3rem}
+h1{font-size:1.75rem;line-height:1.25;margin:0}
+h2{font-size:1.4rem;line-height:1.3;color:var(--navy);margin:0 0 .75rem}
+h3{font-size:1.1rem;color:var(--navy);margin:0 0 .5rem}
+p{margin:0 0 1rem}
+li{margin-bottom:.4rem}
+.progress{font-weight:bold;margin-bottom:.4rem}
+.bar{height:10px;background:#fff;border:1px solid var(--line);border-radius:5px;margin-bottom:1.5rem;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--navy)}
+.speech{position:relative;background:#fff;border:3px solid var(--navy);border-radius:18px;padding:1.1rem 1.25rem;margin:0 0 1.75rem;font-size:1.2rem}
+.speech::after{content:"";position:absolute;left:2.2rem;bottom:-15px;width:22px;height:22px;background:#fff;border-right:3px solid var(--navy);border-bottom:3px solid var(--navy);transform:rotate(45deg)}
+.speech p{margin:0}
+fieldset{border:0;padding:0;margin:1.25rem 0 1rem;min-width:0}
+legend{font-weight:bold;padding:0;margin-bottom:.6rem}
+.opt{display:flex;gap:.75rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.65rem .9rem;margin-bottom:.5rem;cursor:pointer;min-height:48px}
+.opt:hover{background:var(--pale)}
+.opt input{width:1.35rem;height:1.35rem;flex:none;margin:0;accent-color:var(--navy)}
+button{font:inherit;font-weight:bold;min-height:48px;padding:.6rem 1.3rem;border-radius:8px;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;margin:0 .5rem .6rem 0}
+button:hover{background:#142843}
+button.second{background:#fff;color:var(--navy)}
+button.second:hover{background:var(--pale)}
+:focus-visible{outline:3px solid #b3261e;outline-offset:3px}
+h1:focus,h2:focus,h3:focus{outline:none}
+.note{border-left:6px solid;background:#fff;padding:1rem 1.1rem;margin:.5rem 0 1rem}
+.note p:last-child{margin-bottom:0}
+.try{border-color:#9a5b00}
+.right{border-color:#1b6b3a}
+details{background:#fff;border:1px solid var(--line);border-radius:8px;margin-top:1.5rem}
+summary{font-weight:bold;color:var(--navy);padding:.8rem 1rem;cursor:pointer;min-height:48px}
+details>div{padding:0 1rem 1rem}
+dl{margin:0}
+dt{font-weight:bold;margin-top:.6rem}
+dd{margin:0}
+.code{font:bold 1.35rem/1.4 "Courier New",monospace;width:100%;max-width:22rem;padding:.6rem;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--ink);text-align:center;display:block;margin:.4rem 0 .8rem}
+label.cl{font-weight:bold}
+</style>
+</head>
+<body>
+<header><div><h1 id="title" tabindex="-1">What's Missing?</h1><p>Verbal citation practice</p></div></header>
+<main>
+<noscript><p>This activity needs JavaScript. Please turn it on in your browser, or contact your instructor.</p></noscript>
+
+<section id="start">
+<h2>Can your audience tell where it came from?</h2>
+<p>You will read <span id="total"></span> verbal citations. Some are complete. Others are missing information we need to hear. Your job is to find what is missing.</p>
+<ul>
+<li>More than one piece of information may be missing. Sometimes nothing is.</li>
+<li>Try each question as many times as you need. You will get a hint if you are stuck.</li>
+<li>When you have answered every question correctly, you will get a completion code.</li>
+<li>Finish in one sitting. Your answers are not saved if you close or refresh the page.</li>
+</ul>
+<p>The people and sources here are made up for practice, so please don't use them in your speech.</p>
+<button type="button" id="begin">Start the activity</button>
+</section>
+
+<section id="quiz" hidden>
+<p class="progress" id="prog"></p>
+<div class="bar" aria-hidden="true"><span id="fill"></span></div>
+<h2 id="qh" tabindex="-1"></h2>
+<div class="speech"><p id="cite"></p></div>
+<button type="button" class="second" id="hear" hidden>Hear it out loud</button>
+<form id="form" novalidate>
+<fieldset><legend>What is missing from this citation? Select all that apply.</legend><div id="opts"></div></fieldset>
+<button type="submit" id="check">Check my answer</button>
+<button type="button" class="second" id="reveal" hidden>Show me the answer</button>
+</form>
+<div id="status" role="status"></div>
+<div id="good" class="note right" hidden>
+<h3 id="goodh" tabindex="-1"></h3>
+<p id="why"></p>
+<div id="fixwrap"><p><strong>Here is one way to fix it:</strong></p><p id="fix"></p></div>
+</div>
+<button type="button" id="next" hidden></button>
+</section>
+
+<section id="end" hidden>
+<h2 id="endh" tabindex="-1">You did it!</h2>
+<p id="score"></p>
+<div id="review"></div>
+<label class="cl" for="code">Your completion code</label>
+<input class="code" id="code" readonly>
+<button type="button" id="copy">Copy the code</button>
+<p id="copied" role="status"></p>
+<p>Paste this code where your instructor asks for it in your course.</p>
+<h3>Before you go</h3>
+<p>Say one of your own verbal citations out loud. Did we hear who, what, and when?</p>
+<button type="button" class="second" id="again">Practice again</button>
+</section>
+
+<details id="chart"><summary>What we need to hear for each type of source</summary><div><dl id="dl"></dl></div></details>
+</main>
+
+<script>
+/* ===== INSTRUCTOR SETTINGS: change the completion code here ===== */
+var COMPLETION_CODE = "SAY-YOUR-SOURCE";
+
+/* What each type of source needs */
+var PARTS = {
+  Book: ["Author's first and last name", "What makes the author qualified", "Book title", "Month and year published"],
+  Article: ["Author's first and last name", "Article title", "Name of the publication", "Month and year published"],
+  Website: ["Name of the site or its owner", "Title of the section or article", "Month and year published or last updated"],
+  Interview: ["First and last name of the person interviewed", "What makes the person credible", "That the speaker did the interview", "Date of the interview"],
+  Video: ["Person or channel that posted it", "Video title", "Where the video is posted", "Month and year posted"]
+};
+
+/* missing: positions in the list above, counting from 0. [] means nothing is missing. */
+var QUESTIONS = [
+  {type:"Website", missing:[2],
+   text:"If you go to the Carolina Pet Rescue website and look at the page called 'Why Adopt a Senior Dog,' it states that older dogs are often already house-trained.",
+   hint:"We know whose website it is and which page to look at. How do we know the information is current?",
+   why:"The month and year are missing. Without a date, we can't tell if the information is current.",
+   fix:"If you go to the Carolina Pet Rescue website and look at the page called 'Why Adopt a Senior Dog,' last updated in May 2025, it states that older dogs are often already house-trained."},
+  {type:"Book", missing:[1],
+   text:"In the book Sleep on It, published in April 2021, Dana Whitfield writes that a regular bedtime makes mornings easier.",
+   hint:"We know her name. Why should we trust what she says about sleep?",
+   why:"We don't know what makes Dana Whitfield qualified. A few words about her background give us a reason to trust her.",
+   fix:"In the book Sleep on It, published in April 2021, Dana Whitfield, a sleep researcher for more than 15 years, writes that a regular bedtime makes mornings easier."},
+  {type:"Interview", missing:[],
+   text:"Last Tuesday, I talked to Marcus Reed, who has been a firefighter for 12 years. He told me that many of the kitchen fires he sees start with a pan left alone on the stove.",
+   hint:"Go through the list one item at a time. Can you find each one in the citation?",
+   why:"Nothing is missing. We heard who the speaker talked to, why he is credible, and when they talked. 'I talked to' tells us the speaker did the interview."},
+  {type:"Article", missing:[0,2],
+   text:"An article titled 'The Real Cost of Fast Fashion,' published in March 2023, says that many shoppers wear a new shirt only a few times.",
+   hint:"Two pieces are missing. Who wrote it? Where would we go to find it?",
+   why:"The author's name and the name of the publication are missing. We know the title and date, but not who wrote it or where it appeared.",
+   fix:"An article by Renee Coleman titled 'The Real Cost of Fast Fashion,' published in Style and Society Magazine in March 2023, says that many shoppers wear a new shirt only a few times."},
+  {type:"Video", missing:[0],
+   text:"I was watching a YouTube video called 'Budgeting on a Part-Time Paycheck,' posted in January 2025, when I heard a tip I use every week: pay yourself first.",
+   hint:"Anyone can post a video. What do we still need to know about this one?",
+   why:"We don't know who posted the video. Naming the person or channel helps us find it and decide whether to trust it.",
+   fix:"I was watching a YouTube video called 'Budgeting on a Part-Time Paycheck,' posted by Money Made Simple in January 2025, when I heard a tip I use every week: pay yourself first."},
+  {type:"Interview", missing:[1,3],
+   text:"I sat down with Angela Torres and asked what new gardeners get wrong. She told me they water too much.",
+   hint:"Two pieces are missing. Why did the speaker choose to ask Angela? When did they talk?",
+   why:"We don't know what makes Angela credible or when the interview happened. She may be an expert, but the speaker has to tell us.",
+   fix:"On March 3, I sat down with Angela Torres, who has run a plant nursery for 20 years, and asked what new gardeners get wrong. She told me they water too much."},
+  {type:"Article", missing:[],
+   text:"I had to read this twice. In October 2024, Campus Life Magazine published an article by Kevin Osei called 'Why Students Skip Breakfast.' It reports that the number one reason is time.",
+   hint:"This one has a creative opening. Look past it, and check for each item on the list.",
+   why:"Nothing is missing. The opening is creative, and we still heard the author, the article title, the publication, and the date."},
+  {type:"Book", missing:[0,2],
+   text:"Don't believe me? Listen to this. Dr. Patel, a nutrition professor for 20 years, says in a book published in September 2022 that small changes last longer than big ones.",
+   hint:"Two pieces are missing. Listen closely to how the author is named. Could you find this book at the library?",
+   why:"We only heard the author's last name, and we never heard the book title. There are many people named Dr. Patel, so we need the first and last name.",
+   fix:"Don't believe me? Listen to this. Dr. Anita Patel, a nutrition professor for 20 years, says in the book Small Plates, Big Change, published in September 2022, that small changes last longer than big ones."}
+];
+/* ===== END OF SETTINGS ===== */
+
+var NONE = "Nothing is missing. This citation is complete.";
+var $ = function(id){return document.getElementById(id)};
+var i = 0, tries = [], shown = [];
+var canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+
+function el(tag, text, cls){var e=document.createElement(tag); if(text) e.textContent=text; if(cls) e.className=cls; return e}
+function hush(){ if(canSpeak) speechSynthesis.cancel(); $("hear").textContent="Hear it out loud" }
+function show(id){["start","quiz","end"].forEach(function(s){$(s).hidden = s!==id})}
+function list(q){return q.missing.length ? q.missing.map(function(m){return PARTS[q.type][m]}).join("; ") : "Nothing is missing"}
+function say(head, text){
+  var s=$("status"); s.textContent="";
+  var n=el("div","","note try"); n.appendChild(el("h3",head)); n.appendChild(el("p",text)); s.appendChild(n);
+}
+
+$("total").textContent = QUESTIONS.length;
+Object.keys(PARTS).forEach(function(t){$("dl").appendChild(el("dt",t)); $("dl").appendChild(el("dd",PARTS[t].join("; ")))});
+
+function load(){
+  hush();
+  var q=QUESTIONS[i], n=QUESTIONS.length;
+  $("prog").textContent="Question "+(i+1)+" of "+n;
+  $("fill").style.width=(i/n*100)+"%";
+  $("qh").textContent="Question "+(i+1)+": "+q.type;
+  $("cite").textContent="\u201C"+q.text+"\u201D";
+  $("hear").hidden=!canSpeak;
+  $("opts").textContent="";
+  PARTS[q.type].concat(NONE).forEach(function(t,k){
+    var l=el("label","","opt"), c=document.createElement("input");
+    c.type="checkbox"; c.value = t===NONE ? "none" : k;
+    l.appendChild(c); l.appendChild(el("span",t)); $("opts").appendChild(l);
+  });
+  $("status").textContent=""; $("good").hidden=true; $("next").hidden=true;
+  $("check").hidden=false; $("reveal").hidden=true;
+  tries[i]=0; shown[i]=false;
+  document.title="Question "+(i+1)+" of "+n+" - What's Missing?";
+  $("qh").focus();
+}
+
+$("form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var q=QUESTIONS[i], boxes=[].slice.call($("opts").querySelectorAll("input"));
+  var v=boxes.filter(function(b){return b.checked}).map(function(b){return b.value});
+  if(!v.length){say("Choose an answer first","Select at least one box, then check your answer.");return}
+  if(v.indexOf("none")>-1 && v.length>1){say("Check your boxes","You selected \u201CNothing is missing\u201D and something that is missing. Clear one or the other, then check again.");return}
+  var picks = v[0]==="none" ? [] : v.map(Number);
+  var found=picks.filter(function(p){return q.missing.indexOf(p)>-1}).length;
+  var extra=picks.length-found, left=q.missing.length-found;
+  tries[i]++;
+  if(!extra && !left){
+    boxes.forEach(function(b){b.disabled=true});
+    $("status").textContent=""; $("check").hidden=true; $("reveal").hidden=true;
+    $("goodh").textContent = shown[i] ? "Correct. Now you know what to listen for." : tries[i]===1 ? "Correct on your first try!" : "Correct! You got it on try "+tries[i]+".";
+    $("why").textContent=q.why;
+    $("fixwrap").hidden=!q.fix; $("fix").textContent=q.fix ? "\u201C"+q.fix+"\u201D" : "";
+    $("good").hidden=false;
+    $("next").textContent = i===QUESTIONS.length-1 ? "Finish and get my code" : "Next question";
+    $("next").hidden=false; $("fill").style.width=((i+1)/QUESTIONS.length*100)+"%";
+    $("goodh").focus(); return;
+  }
+  var m;
+  if(!picks.length) m="Something is missing from this citation. Read it again and listen for who, what, and when.";
+  else if(extra && found) m="You found something that is missing, but at least one box you selected is already in the citation.";
+  else if(extra) m="What you selected is already in the citation. Read it again and check the list one item at a time.";
+  else m="Good start. What you selected is missing, but there is more to find.";
+  if(tries[i]>=2) m+=" Hint: "+q.hint;
+  if(tries[i]>=3 && !shown[i]) {$("reveal").hidden=false; m+=" You can keep trying, or select \u201CShow me the answer.\u201D"}
+  say("Not yet (try "+tries[i]+")",m);
+});
+
+$("reveal").addEventListener("click",function(){
+  var q=QUESTIONS[i]; shown[i]=true;
+  say("The answer", list(q)+". "+(q.missing.length?q.why:"")+" Select the correct answer in the list, then check it to move on.");
+  $("opts").querySelector("input").focus(); this.hidden=true;
+});
+$("hear").addEventListener("click",function(){
+  if(speechSynthesis.speaking){hush();return}
+  var u=new SpeechSynthesisUtterance(QUESTIONS[i].text); u.lang="en-US";
+  u.onend=u.onerror=function(){$("hear").textContent="Hear it out loud"};
+  $("hear").textContent="Stop"; speechSynthesis.speak(u);
+});
+$("next").addEventListener("click",function(){ i++; if(i<QUESTIONS.length) load(); else finish() });
+$("begin").addEventListener("click",function(){ i=0; tries=[]; shown=[]; show("quiz"); load() });
+$("again").addEventListener("click",function(){ i=0; tries=[]; shown=[]; show("quiz"); load() });
+
+function finish(){
+  hush(); show("end");
+  var n=QUESTIONS.length, first=tries.filter(function(t){return t===1}).length;
+  $("score").textContent="You completed all "+n+" questions and got "+first+" of them on your first try.";
+  var r=$("review"); r.textContent="";
+  if(first===n) r.appendChild(el("p","You know what we need to hear. Now use it in your own speech."));
+  else{
+    r.appendChild(el("h3","Review these"));
+    r.appendChild(el("p","These took more than one try. Look over the list for each type of source before you write your own citations."));
+    var u=el("ul");
+    QUESTIONS.forEach(function(q,k){ if(tries[k]>1) u.appendChild(el("li","Question "+(k+1)+", "+q.type+". What was missing: "+list(q).replace(/^Nothing is missing$/,"nothing, it was complete")+".")) });
+    r.appendChild(u);
+  }
+  $("code").value=COMPLETION_CODE; $("copied").textContent="";
+  document.title="Complete - What's Missing?";
+  $("endh").focus();
+}
+$("copy").addEventListener("click",function(){
+  var c=$("code"), ok=function(){$("copied").textContent="Code copied."}, no=function(){
+    c.focus(); c.select(); var d=false; try{d=document.execCommand("copy")}catch(e){}
+    $("copied").textContent = d ? "Code copied." : "The code is selected. Press Ctrl + C or Command + C to copy it.";
+  };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(c.value).then(ok,no); else no();
+});
+window.addEventListener("pagehide",hush);
+</script>
+</body>
+</html>
