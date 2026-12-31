@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready to Record: Speech Recording Simulation</title>
+<style>
+:root{--ink:#17252f;--soft:#465661;--page:#eef2f3;--card:#fff;--teal:#0b5a5c;--teal-dark:#073f41;--line:#6b7b85;--rec:#ad2318;--note:#ffe07a;--hint:#fff6d8;--good:#e3f3ea;--goodline:#17653a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:1.0625rem/1.6 "Avenir Next","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+[hidden]{display:none!important}
+header{background:var(--teal-dark);color:#fff;padding:20px 24px}
+header>div,main{max-width:1080px;margin:0 auto}
+h1{font-size:1.6rem;line-height:1.2;margin:0;font-weight:700}
+h2{font-size:1.4rem;line-height:1.3;margin:0 0 12px}
+h3{font-size:1.1rem;margin:24px 0 8px}
+main{padding:24px}
+.panel{background:var(--card);border-radius:10px;padding:28px}
+.narrow{max-width:760px;margin:0 auto}
+p{margin:0 0 14px;max-width:68ch}
+li{margin-bottom:6px}
+.callout{background:var(--hint);border-left:6px solid #8a6500;padding:14px 18px;margin:18px 0}
+.callout p:last-child{margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.stage{background:var(--card);border-radius:10px;overflow:hidden;position:sticky;top:16px}
+.stage svg{display:block;width:100%;height:auto}
+.stage div{padding:16px 20px}
+.stage h2{font-size:1.05rem;margin:0 0 4px}
+.stage p{margin:0;font-size:1rem;color:var(--soft)}
+.prog{margin-bottom:18px}
+.prog label{display:block;font-weight:600;margin-bottom:6px}
+progress{width:100%;height:12px;appearance:none;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+progress::-webkit-progress-bar{background:#fff}
+progress::-webkit-progress-value{background:var(--teal)}
+progress::-moz-progress-bar{background:var(--teal)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:12px;max-width:68ch}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt:hover{background:#eff6f6}
+.opt input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--teal)}
+.opt:has(input:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#eff6f6}
+.locked .opt{cursor:default}
+.locked .opt:not(:has(input:checked)){background:#f4f6f7;color:var(--soft)}
+button{font:inherit;font-weight:700;min-height:46px;padding:10px 22px;border-radius:8px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+button:hover{background:var(--teal-dark)}
+button.alt{background:#fff;color:var(--teal-dark)}
+button.alt:hover{background:#eff6f6}
+:focus-visible{outline:3px solid #1746a2;outline-offset:3px}
+h2:focus,h2:focus-visible{outline:none}
+#fb.show{padding:14px 18px;margin:16px 0;border-left:6px solid}
+#fb.hint{background:var(--hint);border-color:#8a6500}
+#fb.good{background:var(--good);border-color:var(--goodline)}
+#fb p{margin:0}
+#fb p+p{margin-top:8px}
+.actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px}
+.code{font:700 clamp(1.3rem,6vw,2rem)/1.3 Consolas,Menlo,monospace;border:3px dashed var(--teal);border-radius:8px;padding:16px;text-align:center;margin:16px 0;overflow-wrap:anywhere;user-select:all}
+a{color:#0a4f80}
+.part{transition:opacity .5s}
+.lap{transition:transform .7s}
+@media (prefers-reduced-motion:reduce){.part,.lap{transition:none}}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:static}.stage svg{max-height:210px}main{padding:14px}.panel{padding:20px 16px}}
+@media (forced-colors:active){.opt:has(input:checked){outline:2px solid Highlight}}
+@media print{header{background:#fff;color:#000}.actions{display:none}}
+</style>
+</head>
+<body>
+<header><div><h1>Ready to Record: Speech Recording Simulation</h1></div></header>
+<main>
+
+<section id="start" class="panel narrow">
+<h2>Preparing your speeches</h2>
+<p>Your decisions have been made. Now you need to practice, set up, record, and submit. In this simulation, you will make 10 decisions that take you from today to a submitted speech.</p>
+<div class="callout">
+<p><strong>Before you start:</strong> Open the <span id="ref"><strong>Speech Submission Requirements</strong> page</span> in Canvas in another browser tab. Keep it open and look back at it anytime. This is not a memory test.</p>
+</div>
+<h3>How it works</h3>
+<ul>
+<li>Choose an answer, then select <strong>Check my answer</strong>.</li>
+<li>If your answer isn't right, you will get a hint. Try as many times as you need.</li>
+<li>Answer correctly to move to the next decision.</li>
+<li>After decision 10, you will get a completion code.</li>
+</ul>
+<p>Plan on about 10 minutes, with no time limit. Finish in one sitting, because your answers are not saved if you close or refresh the page.</p>
+<div class="actions"><button type="button" id="begin">Start the simulation</button></div>
+</section>
+
+<section id="sim" hidden>
+<div class="grid">
+<div class="stage">
+<svg viewBox="0 0 360 250" aria-hidden="true" focusable="false">
+<rect width="360" height="250" fill="#d5e4e4"/><rect y="228" width="360" height="22" fill="#a58a6c"/>
+<g class="part" data-s="1" transform="translate(0 -14)"><rect x="24" y="22" width="52" height="50" rx="3" fill="#fff" stroke="#17252f" stroke-width="2"/><rect x="24" y="22" width="52" height="13" fill="#ad2318"/><path d="M38 52l9 9 16-18" fill="none" stroke="#0b5a5c" stroke-width="5"/></g>
+<g class="part" data-s="2"><circle cx="118" cy="44" r="21" fill="#fff" stroke="#17252f" stroke-width="3"/><path d="M118 30v14l10 6" fill="none" stroke="#17252f" stroke-width="3" stroke-linecap="round"/></g>
+<g class="part" data-s="6"><path d="M172 74h30l66 154H110z" fill="#fff3b8" opacity=".55"/><path d="M187 74v154M172 228h30" stroke="#17252f" stroke-width="4"/><path d="M176 52h22l10 24h-42z" fill="#e0a800" stroke="#17252f" stroke-width="2"/></g>
+<rect x="34" y="165" width="112" height="7" fill="#6b4a2f"/><path d="M44 172v56M136 172v56" stroke="#6b4a2f" stroke-width="7"/>
+<g class="part" data-s="5"><rect x="62" y="154" width="66" height="11" fill="#ad2318"/><rect x="67" y="143" width="60" height="11" fill="#1f4e82"/><rect x="63" y="132" width="64" height="11" fill="#0b5a5c"/></g>
+<g class="lap" id="lap">
+<path d="M76 162L66 115" stroke="#17252f" stroke-width="7" stroke-linecap="round"/><rect x="74" y="159" width="50" height="6" rx="2" fill="#17252f"/><circle cx="70" cy="117" r="3.5" fill="#fff"/>
+<g class="part" data-s="4"><rect x="42" y="106" width="19" height="19" fill="#ffe07a" stroke="#17252f"/><rect x="74" y="96" width="19" height="19" fill="#ffe07a" stroke="#17252f"/></g>
+<g class="part" data-s="7"><circle cx="104" cy="146" r="7" fill="#ad2318"/></g>
+</g>
+<path id="sight" d="M262 84L82 118" stroke="#17252f" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M277 170v58M295 170v58" stroke="#2b3f57" stroke-width="13"/><rect x="265" y="108" width="42" height="70" rx="13" fill="#0b5a5c"/><circle cx="286" cy="84" r="21" fill="#a8704a"/><path d="M266 78a21 21 0 0 1 41 6c0 5-1 8-3 11-4-9-8-15-14-20-8 3-16 4-24 3z" fill="#2d1c14"/><circle cx="271" cy="84" r="2.6" fill="#17252f"/><path d="M267 95q5 4 9 1" fill="none" stroke="#17252f" stroke-width="2"/><path d="M276 120l-22 24" stroke="#0b5a5c" stroke-width="11" stroke-linecap="round"/>
+<g class="part" data-s="3"><rect x="234" y="132" width="25" height="18" fill="#fff" stroke="#17252f" stroke-width="1.5"/><path d="M238 138h12M238 144h8" stroke="#17252f" stroke-width="2"/></g>
+<g class="part" data-s="8"><path d="M222 14h118a9 9 0 0 1 9 9v22a9 9 0 0 1-9 9h-48l-9 10-2-10h-59a9 9 0 0 1-9-9V23a9 9 0 0 1 9-9z" fill="#fff" stroke="#17252f" stroke-width="2"/><path d="M226 27h106M226 40h72" stroke="#0b5a5c" stroke-width="5" stroke-linecap="round"/></g>
+<g class="part" data-s="10"><circle cx="330" cy="208" r="23" fill="#17653a" stroke="#fff" stroke-width="3"/><path d="M319 208l8 9 14-18" fill="none" stroke="#fff" stroke-width="5"/></g>
+<rect id="dim" class="part" width="360" height="250" fill="#17252f" opacity=".28"/>
+</svg>
+<div><h2>Your recording setup</h2><p id="cap"></p></div>
+</div>
+<form id="form" class="panel" novalidate>
+<div class="prog"><label for="bar" id="barlabel"></label><progress id="bar" max="10" value="0"></progress></div>
+<h2 id="qh" tabindex="-1"></h2>
+<p id="story"></p>
+<fieldset id="fs"><legend id="leg"></legend><div id="opts"></div></fieldset>
+<div id="fb" role="status"></div>
+<div class="actions"><button type="submit" id="check">Check my answer</button><button type="button" id="next" aria-describedby="fb" hidden>Next decision</button></div>
+</form>
+</div>
+</section>
+
+<section id="done" class="panel narrow" hidden>
+<h2 id="dh" tabindex="-1">You are ready to record</h2>
+<p>You made all 10 decisions and submitted your speech on time. Copy your completion code and paste it where your instructor asked for it in Canvas.</p>
+<p id="codelabel"><strong>Your completion code:</strong></p>
+<div class="code" id="code"></div>
+<div class="actions"><button type="button" id="copy">Copy the code</button><button type="button" class="alt" id="again">Start over</button></div>
+<p id="copied" role="status" style="margin-top:12px"></p>
+<h3>Take these reminders to your real recording</h3>
+<ul>
+<li>Record early, and leave time to do it again.</li>
+<li>Practice out loud. Use key words, not full sentences.</li>
+<li>Put the lens at eye level, with your notes right beside it.</li>
+<li>Never pause or edit your video. Check that it has both picture and sound.</li>
+<li>Use Canvas Studio to record and submit.</li>
+<li>Sound like yourself. You don't have to be perfect.</li>
+</ul>
+</section>
+</main>
+<noscript><p>This activity needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+
+<script>
+/* ===== INSTRUCTOR SETTINGS =====
+   COMPLETION_CODE: change the text between the quotes to set your own code.
+   REFERENCE_URL: optional. Paste the web address of your Canvas page
+   "Speech Submission Requirements" to turn its name into a link. */
+const COMPLETION_CODE = "READY-2-RECORD";
+const REFERENCE_URL = "";
+
+/* a: options as [text, correct?, hint]. For multi questions, hints are in "missing" and "extra". */
+const Q = [
+{t:"Plan your week", s:"Former students say that recording takes longer than they expected. No late work is graded in this course.", q:"When will you plan to record?",
+ a:[["The night before it's due, so the speech is fresh in my mind",0,"What happens if your internet slows down or you want another try that night? Look at the opening of the requirements page."],
+    ["Several days before it's due, so I have time to record it again",1],
+    ["An hour before it's due, because the speech only takes a few minutes",0,"The speech is short, but setting up, testing, reviewing, and submitting all take time. Look at the opening of the requirements page."]],
+ ok:"Technology, nerves, and assignment requirements all take time. Recording early gives you room to try again.", c:"You marked a recording day on your calendar, well before the deadline."},
+{t:"Get ready to speak", s:"Your How-to and Persuasive Speeches require an outline before your speech video so that your instructor can give you feedback to help you improve your speech. You have read the feedback on your outline and fixed the issues.", q:"What is the best way to practice?",
+ a:[["Memorize the speech so every word comes out the same way",0,"How does a memorized speech sound to an audience? Check Step 1."],
+    ["Read the outline silently until the information feels familiar",0,"An athlete doesn't get ready by reading the playbook alone. What does practice look like for a speaker? Check Step 1."],
+    ["Give the whole speech out loud several times, using a timer",1]],
+ ok:"Each practice will sound a little different, and that's a good thing. You are finding your flow.", c:"You added a timer and practiced out loud from beginning to end."},
+{t:"Write your notes", s:"Your speech teaches classmates how to fold a fitted sheet. You are writing a note for one of your main points.", q:"Which note will help you sound conversational?",
+ a:[["\u201cTuck corners \u2013 smooth edges \u2013 fold in thirds\u201d",1],
+    ["\u201cNext, you will tuck one corner into the other corner and smooth the edges.\u201d",0,"Would you be tempted to read this one aloud? Look at the two examples in Step 1 and compare."],
+    ["\u201cAfter tucking the corners, it is important to smooth the edges before you fold the sheet into thirds.\u201d",0,"This is something you would read, not glance at. Look at the two examples in Step 1 and compare."]],
+ ok:"Key words remind you what to say without tempting you to read. This is extemporaneous speaking.", c:"You wrote a note card with key words only."},
+{t:"Place your notes", s:"You wrote your key words on sticky notes. You want to glance at them without losing eye contact.", q:"Where should your notes go?",
+ a:[["On my computer monitor, in large type",0,"We can see something reflected in your eyes when you do this. Check \u201cMake eye contact easier\u201d in Step 2."],
+    ["Right beside the lens, on the left and right",1],
+    ["Flat on the table, just in front of me",0,"Where would your eyes go each time you looked at them? Check \u201cMake eye contact easier\u201d in Step 2."]],
+ ok:"Notes beside the lens keep your eyes close to your audience.", c:"You placed sticky notes on both sides of the lens."},
+{t:"Position your camera", s:"Your laptop is on a table, and you are standing about 5 feet away. In the preview, you can see your ceiling.", q:"What should you do?",
+ a:[["Leave the laptop there and tilt the screen back to fit my face",0,"The lens would still be low and looking up at you. What does seeing the ceiling tell you? Check Step 2."],
+    ["Put the laptop on a high shelf so the lens looks down at me",0,"Now the lens is too high. Where should it be so that you look straight ahead? Check Step 2."],
+    ["Stack sturdy books under the laptop until the lens is at eye level",1],
+    ["Hold the laptop up in front of my face while I speak",0,"The height might work, but what happens to the picture when you hold the device? Check Step 2."]],
+ ok:"At eye level, you look straight ahead, as if we are in the room with you. You also avoid losing points for a low angle or a shaky picture.", c:"You raised the laptop on books. The lens is now level with your eyes."},
+{t:"Watch your test recording", s:"You record a 30-second test and watch it. Your face is dark, and you have to strain to hear your voice.", q:"What will you do next?",
+ a:[["Add light, adjust the microphone, and record another test",1],
+    ["Record the speech now and explain the problem in a comment",0,"A comment won't help your audience see and hear you. What does Step 3 say to do when an answer is no?"],
+    ["Add light and record the speech now, since my face matters most",0,"That solves half of the problem. Your audience needs to see you and what else? Check Step 3."]],
+ ok:"Test again after every change. Your audience needs to see and hear you 100% of the time.", c:"You added a light, and your microphone is loud and clear."},
+{t:"Choose how to record", s:"Your setup is ready. Now choose how you will record and submit the speech.", q:"Which approach is recommended for this course?",
+ a:[["Record on a phone, then upload the video file from the phone",0,"You may use a phone, but it isn't the recommended approach. Why might it take longer? Check Steps 2 and 6."],
+    ["Record with another app, then submit a YouTube link",0,"This is allowed, but another option lets you record and submit in one place. Check Step 6."],
+    ["Record with Canvas Studio on a computer, inside the assignment",1]],
+ ok:"Canvas Studio is built into Canvas, so you don't have to upload a separate video file. The other two options are allowed, but plan for extra time.", c:"You opened Canvas Studio on your computer. It is ready to record."},
+{t:"Handle a small slip", s:"You are recording. During your second main point, you cough and stumble over a word.", q:"What should you do?",
+ a:[["Pause the recording, get a drink of water, and then continue",0,"Look at the red box near the top of the requirements page. What does pausing do to your grade?"],
+    ["Take a breath, keep going, and finish the speech",1],
+    ["Finish the speech, then trim out the cough before submitting",0,"Look at the red box near the top of the requirements page. What does trimming a video count as?"]],
+ ok:"Your goal is not to sound perfect. It's to sound like yourself, so let yourself be human. If something bigger goes wrong, start a new recording from the beginning.", c:"You coughed, took a breath, and kept going. You sounded like yourself."},
+{t:"Avoid an automatic zero", s:"You finished recording. Before you submit, you check your video against the requirements.", q:"Which of these earn an automatic zero? Select all that apply.", multi:1,
+ a:[["Pausing the recording during the speech",1],["Stumbling over a word and continuing",0],["Editing the video before submitting it",1],["Submitting a video that has no sound",1],["Recording the whole speech again from the beginning",0]],
+ missing:"You are on the right track, but at least one more belongs on the list. Compare your choices with the red box near the top of the requirements page.",
+ extra:"At least one of your choices is allowed. Compare your choices with the red box near the top of the requirements page, and look at \u201cLet yourself be human\u201d in Step 4.",
+ ok:"Pausing, editing, and missing sound each earn a zero. So does a recording with no picture. Stumbling is fine, and you can start over as many times as you like.", c:"You watched the whole video. It has no pauses, no edits, and clear sound and picture."},
+{t:"Solve an upload problem", s:"Imagine that you recorded with another app instead of Studio. You try to upload the large video file to Canvas, and it times out.", q:"What should you do?",
+ a:[["Upload it to YouTube as Unlisted and submit the link in Canvas",1],
+    ["Upload it to YouTube as Private and submit the link in Canvas",0,"YouTube is a good idea. Could your instructor open the video with this setting? Check Option 2 in Step 6."],
+    ["Email the video to the instructor before the deadline",0,"Speeches are submitted in the Canvas assignment. Which option in Step 6 works well for large files?"],
+    ["Wait until after the deadline, when Canvas is less busy",0,"What is the policy on late work? Check Step 6 for another way to submit a large file."]],
+ ok:"YouTube handles large files well, and Unlisted lets anyone with the link watch, including your instructor.", c:"Your speech is submitted, and the deadline is still days away."}
+];
+
+const $=id=>document.getElementById(id);
+let i=0,solved=false;
+function mix(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function scene(n){
+  document.querySelectorAll("[data-s]").forEach(g=>g.style.opacity=+g.dataset.s<=n?1:0);
+  $("lap").style.transform=n>=5?"translateY(-33px)":"none";
+  $("sight").setAttribute("d",n>=5?"M262 84L82 84":"M262 84L82 118");
+  $("dim").style.opacity=n>=6?0:.28;
+  $("cap").textContent=n?Q[n-1].c:"You have a laptop on a table. Each correct decision improves your setup.";
+}
+function say(kind,lines){
+  const f=$("fb");f.className="show "+kind;f.replaceChildren();
+  lines.forEach(([b,t])=>{const p=document.createElement("p"),s=document.createElement("strong");s.textContent=b+" ";p.append(s,t);f.append(p)});
+}
+function show(){
+  const q=Q[i];solved=false;
+  $("barlabel").textContent=i+" of "+Q.length+" decisions complete";$("bar").value=i;
+  $("qh").textContent="Decision "+(i+1)+": "+q.t;$("story").textContent=q.s;$("leg").textContent=q.q;
+  $("fs").classList.remove("locked");$("fb").className="";$("fb").replaceChildren();
+  $("opts").replaceChildren(...mix(q.a.map((o,k)=>k)).map(k=>{
+    const l=document.createElement("label"),n=document.createElement("input"),s=document.createElement("span");
+    l.className="opt";n.type=q.multi?"checkbox":"radio";n.name="ans";n.value=k;s.textContent=q.a[k][0];l.append(n,s);return l}));
+  $("check").hidden=false;$("next").hidden=true;$("next").textContent=i===Q.length-1?"Get my completion code":"Next decision";
+  $("qh").focus({preventScroll:true});$("form").scrollIntoView({block:"start"});
+}
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();if(solved)return;
+  const q=Q[i],inputs=[...document.querySelectorAll("#opts input")],picked=inputs.filter(n=>n.checked).map(n=>+n.value);
+  if(!picked.length){say("hint",[["Choose an answer first.","Then select Check my answer."]]);return}
+  const extra=picked.some(k=>!q.a[k][1]),missing=q.a.some((o,k)=>o[1]&&!picked.includes(k));
+  if(extra||missing){say("hint",[["Not yet. Here's a hint:",q.multi?(extra?q.extra:q.missing):q.a[picked[0]][2]]]);return}
+  solved=true;inputs.forEach(n=>n.disabled=true);$("fs").classList.add("locked");
+  say("good",[["Correct.",q.ok],["Your setup:",q.c]]);
+  scene(i+1);$("bar").value=i+1;$("barlabel").textContent=(i+1)+" of "+Q.length+" decisions complete";
+  $("next").hidden=false;$("next").focus();$("check").hidden=true;
+});
+$("next").addEventListener("click",()=>{
+  if(!solved)return;
+  if(++i<Q.length){show();return}
+  $("sim").hidden=true;$("done").hidden=false;$("code").textContent=COMPLETION_CODE;$("dh").focus();window.scrollTo(0,0);
+});
+function begin(){i=0;$("start").hidden=true;$("done").hidden=true;$("sim").hidden=false;$("copied").textContent="";$("code").textContent="";scene(0);show()}
+$("begin").addEventListener("click",begin);$("again").addEventListener("click",begin);
+$("copy").addEventListener("click",async()=>{
+  let ok=false;
+  try{await navigator.clipboard.writeText(COMPLETION_CODE);ok=true}catch(e){
+    const r=document.createRange();r.selectNodeContents($("code"));const s=getSelection();s.removeAllRanges();s.addRange(r);
+    try{ok=document.execCommand("copy")}catch(e2){}
+  }
+  $("copied").textContent=ok?"Code copied. Paste it into Canvas.":"The code is selected. Press Ctrl+C (or Command+C on a Mac) to copy it.";
+});
+if(REFERENCE_URL){const a=document.createElement("a");a.href=REFERENCE_URL;a.target="_blank";a.rel="noopener";a.textContent="Speech Submission Requirements page (opens in a new tab)";$("ref").replaceChildren(a)}
+</script>
+</body>
+</html>
